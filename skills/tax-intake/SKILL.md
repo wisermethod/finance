@@ -1,5 +1,5 @@
 ---
-name: Tax Intake
+name: tax-intake
 type: skill
 category: tax
 description: One JSON facts file for a federal estimate, holding only facts the person stated, or a refusal before any figure

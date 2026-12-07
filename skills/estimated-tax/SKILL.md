@@ -1,5 +1,5 @@
 ---
-name: Estimated Tax
+name: estimated-tax
 type: skill
 category: tax
 description: The federal quarterly estimated tax Tax Engine computes from stated facts, with the tool's own label, or the tool's refusal and no figure
@@ -16,7 +16,7 @@ Not for a state, Colorado included. Not for a year other than 2025 or 2026. Not 
 
 The constitution's Standing constraint binds every answer. What it yields here is the closing sentence under the last step: this is computation from the facts given, not tax advice, and not a substitute for a licensed professional.
 
-This skill runs `skills/Tax Intake/` by name for an `estimate`, then `tools/Tax Engine/` `compute` on the facts file that skill wrote. When the caller hands an existing estimate facts file and asks for a recompute of that file, this skill runs `compute` on that file and does not run Tax Intake. When it runs `compute`, it records the facts file's SHA-256 and states that digest with the answer. It states no figure, rate, threshold, or amount that compute did not return. `wiser/standards/primitives.md` Invocation is the rule for running a skill by name. What it yields here: hand Intake exactly the operation and the request, and do not reach inside its steps.
+This skill runs `skills/tax-intake/` by name for an `estimate`, then `tools/Tax Engine/` `compute` on the facts file that skill wrote. When the caller hands an existing estimate facts file and asks for a recompute of that file, this skill runs `compute` on that file and does not run Tax Intake. When it runs `compute`, it records the facts file's SHA-256 and states that digest with the answer. It states no figure, rate, threshold, or amount that compute did not return. `wiser/standards/primitives.md` Invocation is the rule for running a skill by name. What it yields here: hand Intake exactly the operation and the request, and do not reach inside its steps.
 
 Classifier seam: none.
 
@@ -44,14 +44,14 @@ Every answer this skill gives, a refusal included, ends with this sentence and n
 
 ### Is the caller asking to recompute a facts file already written?
 
-- Yes. The caller asked to recompute an existing facts file and handed its absolute path. `<recompute>` marks that ask, and `<facts_path>` is that path. Read `operation` from that file. When it is `estimate`, do not run `skills/Tax Intake/`. Do not replace the file. Do not ask the person to approve a replacement. Continue at the install question, and run `compute` on that path. When `operation` is `liability`, do not compute. Name the federal total tax as not covered by any skill in this plugin yet. State no figure. Stop. When `operation` is anything else, state no figure and stop.
+- Yes. The caller asked to recompute an existing facts file and handed its absolute path. `<recompute>` marks that ask, and `<facts_path>` is that path. Read `operation` from that file. When it is `estimate`, do not run `skills/tax-intake/`. Do not replace the file. Do not ask the person to approve a replacement. Continue at the install question, and run `compute` on that path. When `operation` is `liability`, do not compute. Name the federal total tax as not covered by any skill in this plugin yet. State no figure. Stop. When `operation` is anything else, state no figure and stop.
 - No. Continue at the next question.
 
 ### What was asked?
 
 Apply every outcome that holds. Run Tax Intake only for one federal `estimate` for one year, 2025 or 2026, and only when no outcome says not to run it. This question is skipped when the recompute question already continued to the install question.
 
-- A federal `estimate` for one of 2025 or 2026 is in the request, and no outcome below says not to run it. Run `skills/Tax Intake/` by name for operation `estimate`. Hand it `<request>` and that operation. Do not pass an annualized target, a state, or a second year as the operation.
+- A federal `estimate` for one of 2025 or 2026 is in the request, and no outcome below says not to run it. Run `skills/tax-intake/` by name for operation `estimate`. Hand it `<request>` and that operation. Do not pass an annualized target, a state, or a second year as the operation.
 - Colorado is in the request. Say that nothing in this plugin computes Colorado, and that the federal half stands alone. Do not ask Tax Intake for Colorado facts. A federal `estimate` that also holds still runs.
 - A state other than Colorado is in the request. Name that state. Say that this plugin computes no state. Do not ask Tax Intake for that state's facts. A federal `estimate` that also holds still runs.
 - The only year named is other than 2025 or 2026. Name that year. Say that this plugin computes 2025 and 2026 only. State no figure. Do not run Tax Intake.

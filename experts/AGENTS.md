@@ -8,6 +8,6 @@ Personas that carry a perspective, judge work through it, and sequence the skill
 
 | Expert | Description | Owns |
 |--------|-------------|------|
-| `Tax Counselor/EXPERT.md` | Place a federal tax request on the operation this plugin computes, refuse what it refuses by name, and gate any figure or position stated from it | `skills/Tax Intake/`, `skills/Estimated Tax/` |
+| `Tax Counselor/EXPERT.md` | Place a federal tax request on the operation this plugin computes, refuse what it refuses by name, and gate any figure or position stated from it | `skills/tax-intake/`, `skills/estimated-tax/` |
 
 <!-- /generated:index -->
